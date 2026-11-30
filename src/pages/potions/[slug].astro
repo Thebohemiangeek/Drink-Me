@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProductDetail from '../../components/ProductDetail.astro';
+import { getPotions, type ProductEntry } from '../../lib/products';
+
+export const getStaticPaths = (async () => {
+  const potions = await getPotions();
+  return potions.map((potion, index) => {
+    // The next three potions, wrapping around.
+    const related = [1, 2, 3].map((offset) => potions[(index + offset) % potions.length]!);
+    return { params: { slug: potion.id }, props: { product: potion, related } };
+  });
+}) satisfies GetStaticPaths;
+
+const { product, related } = Astro.props as { product: ProductEntry; related: ProductEntry[] };
+---
+
+<ProductDetail product={product} related={related} back={{ href: '/#potions', label: 'Potions' }} />

@@ -1,7 +1,19 @@
 [build]
   command = "npm run build"
-  publish = "public"
+  publish = "dist"
 
 [build.environment]
-  # Gatsby 2 + sharp 0.23 only ship prebuilt binaries up to Node 12; Babel 7.8 "exports" breaks on Node >= 12.17.
-  NODE_VERSION = "12.16.3"
+  NODE_VERSION = "22"
+
+# Fingerprinted build assets never change.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

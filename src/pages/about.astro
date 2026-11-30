@@ -1,0 +1,210 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { SITE } from '../data/site';
+import spoons from '../assets/heroes/tea-spoons.jpg';
+---
+
+<Base
+  title="Our story"
+  description="How DrinkMe went from a kitchen-table alchemy experiment to a little shop of magical teas, and how this demo shop was built."
+  image={spoons}
+  imageAlt="Spoons fanned out in a circle, each holding a different loose-leaf tea"
+>
+  <section class="intro">
+    <div class="container intro-grid">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h1>A kitchen-table alchemy experiment</h1>
+        <p class="lead">
+          What if every cup of tea came with a little bit of magic? That was the question, and the answer turned out to
+          be a shelf full of potions.
+        </p>
+      </div>
+      <div class="photo-wrap">
+        <Picture
+          src={spoons}
+          formats={['avif', 'webp']}
+          widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 52rem) 26rem, 92vw"
+          alt="Spoons fanned out in a circle, each holding a different loose-leaf tea: chamomile, green, rooibos, mint and black."
+          loading="eager"
+          fetchpriority="high"
+          class="photo"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section story" aria-label="The story">
+    <div class="container narrow">
+      <p>
+        DrinkMe started with a kettle, a shoebox of loose-leaf tea and far too many evenings spent mixing them together.
+        Black tea with orange peel and hazelnut. Green tea with dried kiwi. Pu-erh that was meant to turn water into
+        gold and came out a lot darker than expected.
+      </p>
+      <p>
+        We hand-blend black, green and pu-erh teas with fruit, flowers and spice, and give each one a potion of its own.
+        Some recharge you on a grey morning, some calm a busy evening, and a few are just there to make you smile.
+      </p>
+      <p>
+        Every blend is named for what it does to you rather than what's in it, because “dispels curses and increases
+        accuracy” is a lot more fun to read than “black tea, hazelnut, orange”. Don't worry, the ingredients are on the
+        tin as well.
+      </p>
+
+      <ul class="values" role="list">
+        <li>
+          <h2>Whole leaves</h2>
+          <p>Loose-leaf tea, never dust, so it can be steeped again and again.</p>
+        </li>
+        <li>
+          <h2>Blended by hand</h2>
+          <p>Small batches, mixed and tasted until each potion does what it says.</p>
+        </li>
+        <li>
+          <h2>Brewing notes</h2>
+          <p>Every tea comes with the amount, temperature and time to get it right.</p>
+        </li>
+      </ul>
+
+      <a class="btn" href="/#menu">Find your potion</a>
+    </div>
+  </section>
+
+  <section class="section project" aria-labelledby="project-title">
+    <div class="container narrow project-card">
+      <Logo class="project-logo" />
+      <div>
+        <p class="eyebrow">About this project</p>
+        <h2 id="project-title">A demo shop, built for fun</h2>
+        <p>
+          DrinkMe isn't a real business. It's a portfolio project by <a href={SITE.author.url}>Citron Red</a>,
+          originally built in 2020 with Gatsby, Contentful and Snipcart, and rebuilt in 2026 with Astro and TypeScript:
+          content lives in the repo, images are optimised at build time and the page ships almost no JavaScript.
+        </p>
+        <p>
+          The cart is a real Snipcart cart, but no orders are taken and nothing will ever be shipped. The code is on <a
+            href={SITE.repo}>GitHub</a
+          >.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(2rem, 6vw, 4.5rem) 1rem;
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 500;
+  }
+
+  .photo-wrap {
+    overflow: hidden;
+    justify-self: center;
+    width: min(100%, 24rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.6rem var(--ink-2),
+      0 0 0 calc(0.6rem + 1px) var(--line),
+      var(--shadow);
+  }
+
+  .photo-wrap :global(picture),
+  .photo-wrap :global(.photo) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-wrap :global(.photo) {
+    object-fit: cover;
+  }
+
+  @media (min-width: 52rem) {
+    .intro-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+    }
+  }
+
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .story p {
+    font-size: var(--step-1);
+    color: var(--muted);
+  }
+
+  .values {
+    display: grid;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    padding: 0;
+  }
+
+  .values li {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+  }
+
+  .values h2 {
+    color: var(--rose);
+    font-size: var(--step-1);
+    margin-bottom: 0.3rem;
+  }
+
+  .values p {
+    margin: 0;
+    font-size: var(--step-0);
+  }
+
+  @media (min-width: 40rem) {
+    .values {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .project {
+    border-top: 1px solid var(--line);
+  }
+
+  .project-card {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .project-card :global(.project-logo) {
+    width: 7rem;
+  }
+
+  .project h2 {
+    font-size: var(--step-2);
+  }
+
+  .project p:not(.eyebrow) {
+    color: var(--muted);
+  }
+
+  @media (min-width: 40rem) {
+    .project-card {
+      grid-template-columns: auto 1fr;
+    }
+  }
+</style>

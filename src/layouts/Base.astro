@@ -1,0 +1,111 @@
+---
+import { Font, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import defaultOg from '../assets/heroes/blooming-tea.jpg';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Social preview image; defaults to the hero photo. */
+  image?: ImageMetadata;
+  imageAlt?: string;
+  ogType?: 'website' | 'product';
+  /** Structured data for this page. */
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = defaultOg,
+  imageAlt = 'A glass cup of blooming flower tea',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 75 });
+const ogUrl = new URL(og.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#1a1120" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-display" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-body" preload />
+
+    <link rel="preconnect" href="https://cdn.snipcart.com" crossorigin />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Snipcart reads its settings from this element once the script is loaded on demand. -->
+    <div
+      hidden
+      id="snipcart"
+      data-api-key={SITE.snipcartKey}
+      data-config-modal-style="side"
+      data-currency={SITE.currency.toLowerCase()}
+      data-loader-version={SITE.snipcartVersion}
+    >
+    </div>
+    <script>
+      import { initSnipcart } from '../scripts/snipcart';
+      initSnipcart();
+    </script>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.75rem 1.25rem;
+        border-radius: var(--radius-sm);
+        background: var(--gold);
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      main:focus {
+        outline: none;
+      }
+    </style>
+  </body>
+</html>

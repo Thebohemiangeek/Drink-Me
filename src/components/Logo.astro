@@ -1,0 +1,43 @@
+---
+/**
+ * The original 2020 DrinkMe logo, inlined so its colours follow the theme.
+ * `mark` crops the viewBox to the steaming mug; `full` includes the lettering.
+ */
+import raw from '../assets/logo.svg?raw';
+
+interface Props {
+  variant?: 'full' | 'mark';
+  class?: string;
+  /** Accessible name. Leave empty when the logo is decorative. */
+  label?: string;
+}
+
+const { variant = 'full', class: className, label } = Astro.props;
+
+const viewBox = variant === 'mark' ? '330 0 640 1340' : '0 0 1403.78 1788.43';
+const paths = raw
+  .replace(/^[\s\S]*?<\/title>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replaceAll('fill="#d8a1af"', 'fill="var(--logo-accent, #d8a1af)"')
+  .replaceAll('fill="#9b7dae"', 'fill="var(--logo-ink, #9b7dae)"');
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  class:list={['logo', className]}
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={paths}
+/>
+
+<style>
+  .logo {
+    --logo-accent: var(--rose);
+    --logo-ink: var(--lavender);
+    display: block;
+    height: auto;
+  }
+</style>

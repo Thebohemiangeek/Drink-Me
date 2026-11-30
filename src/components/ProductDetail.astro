@@ -1,0 +1,305 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AddToCart from './AddToCart.astro';
+import ProductCard from './ProductCard.astro';
+import { formatPrice, productKind, productPath, type ProductEntry } from '../lib/products';
+import { SITE } from '../data/site';
+
+interface Props {
+  product: ProductEntry;
+  related: ProductEntry[];
+  back: { href: string; label: string };
+}
+
+const { product, related, back } = Astro.props;
+const { data } = product;
+const { Content } = await render(product);
+const kind = productKind(product);
+const url = new URL(productPath(product), Astro.site);
+const photo = await getImage({ src: data.image, width: 1200, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: data.name,
+  description: data.tagline,
+  image: new URL(photo.src, Astro.site).href,
+  category: kind,
+  url: url.href,
+  brand: { '@type': 'Brand', name: SITE.name },
+  offers: {
+    '@type': 'Offer',
+    price: data.price.toFixed(2),
+    priceCurrency: SITE.currency,
+    availability: 'https://schema.org/InStock',
+    url: url.href,
+  },
+};
+---
+
+<Base
+  title={data.name}
+  description={`${data.tagline} ${kind}, ${data.size}, ${formatPrice(data.price)}.`}
+  image={data.image}
+  imageAlt={data.imageAlt}
+  ogType="product"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <ol role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href={back.href}>{back.label}</a></li>
+        <li><a href={productPath(product)} aria-current="page">{data.name}</a></li>
+      </ol>
+    </nav>
+
+    <article class="product">
+      <div class="art">
+        <Picture
+          src={data.image}
+          alt={data.imageAlt}
+          formats={['avif', 'webp']}
+          widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 56rem) 30rem, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          class="photo"
+        />
+      </div>
+
+      <div class="info">
+        <p class="eyebrow">{kind}</p>
+        <h1>{data.name}</h1>
+        <p class="lead">{data.tagline}</p>
+
+        <div class="buy">
+          <p class="price">
+            {formatPrice(data.price)}
+            <span class="size">{data.size}</span>
+          </p>
+          <AddToCart product={product} />
+        </div>
+
+        <p class="effect"><strong>Effect:</strong> {data.effect}</p>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <h2 class="sub">Tasting notes</h2>
+        <ul class="notes" role="list">
+          {data.notes.map((note) => <li class="chip">{note}</li>)}
+        </ul>
+
+        <h2 class="sub">How to brew</h2>
+        <dl class="brew">
+          <div>
+            <dt>Amount</dt>
+            <dd>{data.brew.amount}</dd>
+          </div>
+          <div>
+            <dt>Water</dt>
+            <dd>{data.brew.temperature}</dd>
+          </div>
+          <div>
+            <dt>Steep</dt>
+            <dd>{data.brew.time}</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">You might also like</h2>
+      <ul role="list">
+        {
+          related.map((item) => (
+            <li>
+              <ProductCard product={item} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    list-style: none;
+    font-size: var(--step--1);
+  }
+
+  .crumbs li:not(:last-child)::after {
+    content: '/';
+    margin-inline-start: 0.4rem;
+    color: var(--muted);
+  }
+
+  .crumbs a {
+    color: var(--muted);
+  }
+
+  .crumbs a[aria-current] {
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .product {
+    display: grid;
+    gap: 2rem;
+    padding-block: 1.5rem 4rem;
+  }
+
+  .art {
+    overflow: hidden;
+    align-self: start;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line);
+    border-radius: var(--arch);
+    box-shadow:
+      0 0 0 0.6rem var(--ink-2),
+      0 0 0 calc(0.6rem + 1px) var(--line),
+      var(--shadow);
+    margin: 0.6rem;
+  }
+
+  .art :global(picture),
+  .art :global(.photo) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .art :global(.photo) {
+    object-fit: cover;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 500;
+  }
+
+  .buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-block: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+  }
+
+  .price {
+    margin: 0;
+    color: var(--gold);
+    font-family: var(--font-display), Georgia, serif;
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .size {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: var(--step--1);
+    font-weight: 400;
+  }
+
+  .effect {
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid var(--rose);
+    font-size: var(--step-1);
+  }
+
+  .effect strong {
+    color: var(--rose);
+  }
+
+  .prose {
+    color: var(--muted);
+    max-width: 38rem;
+  }
+
+  .sub {
+    margin-top: 2rem;
+    font-size: var(--step-1);
+  }
+
+  .notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .brew {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .brew div {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  dt {
+    color: var(--lavender);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+
+  .related {
+    padding-block: 3rem 5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .related h2 {
+    font-size: var(--step-2);
+    margin-bottom: 1.5rem;
+  }
+
+  .related ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 56rem) {
+    .product {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+      padding-top: 2.5rem;
+    }
+
+    .art {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+</style>

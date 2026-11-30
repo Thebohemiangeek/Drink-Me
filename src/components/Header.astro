@@ -1,0 +1,172 @@
+---
+import Logo from './Logo.astro';
+import { NAV } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand">
+      <Logo variant="mark" class="brand-mark" />
+      <span class="brand-name">Drink<em>Me</em></span>
+      <span class="visually-hidden">, home</span>
+    </a>
+
+    <nav aria-label="Main" class="nav">
+      <ul role="list">
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button type="button" class="cart snipcart-checkout">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path
+          d="M9 3h6M10 3v4.2L5.4 15.6A3 3 0 0 0 8 20h8a3 3 0 0 0 2.6-4.4L14 7.2V3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M7.2 13h9.6l1.2 2.4A2 2 0 0 1 16.2 18H7.8A2 2 0 0 1 6 15.4Z" fill="currentColor" opacity=".45"
+        ></path>
+      </svg>
+      <span>Cart</span>
+      <span class="cart-count snipcart-items-count"></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(26 17 32 / 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgb(74 55 87 / 0.6);
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand cart'
+      'nav nav';
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding-block: 0.6rem;
+  }
+
+  .brand {
+    grid-area: brand;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .brand :global(.brand-mark) {
+    width: 1.9rem;
+  }
+
+  .brand-name {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-name em {
+    color: var(--rose);
+  }
+
+  .nav {
+    grid-area: nav;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav li:first-child a {
+    padding-inline-start: 0;
+  }
+
+  .nav a:hover {
+    color: var(--cream);
+  }
+
+  .cart {
+    grid-area: cart;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--ink-2);
+    color: var(--cream);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .cart:hover {
+    border-color: var(--rose);
+  }
+
+  .cart-count:not(:empty) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding-inline: 0.35rem;
+    border-radius: 999px;
+    background: var(--rose);
+    color: var(--ink);
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: 52rem) {
+    .bar {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'brand nav cart';
+      padding-block: 0.8rem;
+    }
+
+    .nav ul {
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .nav li:first-child a {
+      padding-inline-start: 0.75rem;
+    }
+  }
+</style>

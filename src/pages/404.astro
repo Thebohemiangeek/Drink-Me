@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<Base title="Potion not found" description="This page has vanished in a puff of smoke.">
+  <section class="section">
+    <div class="container lost">
+      <Logo variant="mark" class="lost-mark" />
+      <p class="eyebrow">Error 404</p>
+      <h1>This potion has vanished</h1>
+      <p class="lead">
+        The page you were looking for may have been drunk, misplaced or never brewed at all.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/">Back to the shop</a>
+        <a class="btn btn--ghost" href="/#menu">See the menu</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .lost :global(.lost-mark) {
+    width: 5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 500;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+</style>

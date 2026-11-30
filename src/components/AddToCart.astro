@@ -1,0 +1,43 @@
+---
+import { getImage } from 'astro:assets';
+import { productPath, type ProductEntry } from '../lib/products';
+
+interface Props {
+  product: ProductEntry;
+  /** Render a compact button for cards. */
+  compact?: boolean;
+}
+
+const { product, compact = false } = Astro.props;
+const { data } = product;
+// Small square thumbnail for the cart drawer.
+const thumb = await getImage({ src: data.image, width: 160, height: 160, fit: 'cover', format: 'webp' });
+---
+
+<button
+  type="button"
+  class:list={['btn', 'snipcart-add-item', { compact }]}
+  data-item-id={product.id}
+  data-item-name={data.name}
+  data-item-price={data.price.toFixed(2)}
+  data-item-url={productPath(product)}
+  data-item-description={data.tagline}
+  data-item-image={thumb.src}
+>
+  {
+    compact ? (
+      <>
+        Add<span class="visually-hidden"> {data.name} to cart</span>
+      </>
+    ) : (
+      <>Add to cart</>
+    )
+  }
+</button>
+
+<style>
+  .compact {
+    min-height: 2.5rem;
+    padding: 0.5rem 1.1rem;
+  }
+</style>
