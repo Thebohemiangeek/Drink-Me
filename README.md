@@ -22,7 +22,7 @@ Built in 2020 as a portfolio project by [John Diaz / Citron Red](https://www.cit
 
 ## Running locally
 
-Needs Node 14 and a `.env.development` with:
+Needs Node 12 and a `.env.development` with:
 
 ```
 CONTENTFUL_SPACE_ID=...
@@ -31,6 +31,6 @@ SNIPCART_APIKEY=...
 ```
 
 ```
-npm install --legacy-peer-deps
+npm install
 npm run develop
 ```

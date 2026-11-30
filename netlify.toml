@@ -3,6 +3,5 @@
   publish = "public"
 
 [build.environment]
-  # Gatsby 2 + sharp 0.25 need an older Node.
-  NODE_VERSION = "14"
-  NPM_FLAGS = "--legacy-peer-deps"
+  # Gatsby 2 + sharp 0.23 only ship prebuilt binaries up to Node 12.
+  NODE_VERSION = "12"
