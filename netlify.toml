@@ -3,5 +3,5 @@
   publish = "public"
 
 [build.environment]
-  # Gatsby 2 + sharp 0.23 only ship prebuilt binaries up to Node 12.
-  NODE_VERSION = "12"
+  # Gatsby 2 + sharp 0.23 only ship prebuilt binaries up to Node 12; Babel 7.8 "exports" breaks on Node >= 12.17.
+  NODE_VERSION = "12.16.3"
