@@ -1,0 +1,305 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TeaMenu from '../components/TeaMenu.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getPotions, getTeas } from '../lib/products';
+import { SITE } from '../data/site';
+import hero from '../assets/heroes/blooming-tea.jpg';
+
+const [teas, potions] = await Promise.all([getTeas(), getPotions()]);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  slogan: SITE.tagline,
+  founder: { '@type': 'Organization', name: SITE.author.name, url: SITE.author.url },
+};
+
+const spells = [
+  { title: 'Recharge', text: 'Bright black teas for grey mornings, like Ceylon Burning Sun and Golden Buddha.' },
+  { title: 'Calm', text: 'Chamomile, rose and night-time blends to slow a busy evening down.' },
+  { title: 'Delight', text: 'Pure fun in a glass: coconut, kiwi and the odd alchemy experiment.' },
+];
+---
+
+<Base jsonLd={jsonLd}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Loose-leaf tea apothecary</p>
+        <h1 id="hero-title">Tea, brewed with <em>a little magic</em></h1>
+        <p class="lead">
+          Hand-blended black, green and pu-erh teas, each with a potion of its own. Some recharge you on a grey
+          morning, some calm a busy evening, and a few are just there to make you smile.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#menu">Browse the menu</a>
+          <a class="btn btn--ghost" href="#potions">Shop potions</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="arch">
+          <Picture
+            src={hero}
+            formats={['avif', 'webp']}
+            widths={[400, 640, 900, 1200]}
+            sizes="(min-width: 52rem) 28rem, 80vw"
+            alt="A blooming flower tea unfurling in a glass cup of pale golden tea"
+            loading="eager"
+            fetchpriority="high"
+            class="hero-photo"
+          />
+        </div>
+        <span class="sparkle s1" aria-hidden="true">✦</span>
+        <span class="sparkle s2" aria-hidden="true">✧</span>
+        <span class="sparkle s3" aria-hidden="true">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section spells" aria-labelledby="spells-title">
+    <div class="container">
+      <SectionHeading id="spells-title" eyebrow="Our story" title="Every cup comes with a little bit of magic">
+        <p>
+          DrinkMe started as a kitchen-table alchemy experiment. Today every blend is mixed by hand and named for what
+          it does to you. <a href="/about/">Read our story</a>.
+        </p>
+      </SectionHeading>
+      <ul class="spell-list" role="list">
+        {
+          spells.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="menu">
+    <div class="container">
+      <SectionHeading id="menu" eyebrow="The menu" title="Loose-leaf teas">
+        <p>Our best loose-leaf teas, by the 100 g. Filter by type to find your brew.</p>
+      </SectionHeading>
+      <TeaMenu teas={teas} />
+    </div>
+  </section>
+
+  <section class="section potions" aria-labelledby="potions">
+    <div class="container">
+      <SectionHeading id="potions" eyebrow="Signature blends" title="Potions">
+        <p>Our most magical blends, from moonlit sleep tea to a love potion that is mostly harmless.</p>
+      </SectionHeading>
+      <ul class="potion-grid" role="list">
+        {
+          potions.map((potion) => (
+            <li>
+              <ProductCard product={potion} shape="arch" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section contact" aria-labelledby="contact">
+    <div class="container contact-grid">
+      <SectionHeading id="contact" eyebrow="Say hello" title="Send us an owl">
+        <p>Or, if you're fresh out of owls, the form works too. We usually reply within a couple of days.</p>
+      </SectionHeading>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 5rem);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  h1 em {
+    display: block;
+    color: var(--rose);
+    font-weight: 400;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-art {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 26rem);
+  }
+
+  .arch {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line);
+    border-radius: var(--arch);
+    box-shadow:
+      0 0 0 0.6rem var(--ink-2),
+      0 0 0 calc(0.6rem + 1px) var(--line),
+      var(--shadow);
+  }
+
+  .arch :global(.hero-photo),
+  .arch :global(picture) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .arch :global(.hero-photo) {
+    object-fit: cover;
+  }
+
+  .sparkle {
+    position: absolute;
+    color: var(--gold);
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+
+  .s1 {
+    top: 6%;
+    left: -4%;
+    font-size: 1.8rem;
+  }
+
+  .s2 {
+    top: 38%;
+    right: -6%;
+    font-size: 1.3rem;
+    color: var(--lavender);
+    animation-delay: 1.1s;
+  }
+
+  .s3 {
+    bottom: 8%;
+    left: 4%;
+    font-size: 1rem;
+    color: var(--rose);
+    animation-delay: 2s;
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.85) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1) rotate(20deg);
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+    }
+  }
+
+  .spells {
+    border-block: 1px solid var(--line);
+    background: rgb(36 24 45 / 0.6);
+  }
+
+  .spell-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spell-list li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ink);
+  }
+
+  .spell-list h3 {
+    color: var(--rose);
+    font-size: var(--step-2);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .spell-list p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (min-width: 48rem) {
+    .spell-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .potion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 70rem) {
+    .potion-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  .contact {
+    border-top: 1px solid var(--line);
+    background: rgb(36 24 45 / 0.6);
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 56rem) {
+    .contact-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sparkle {
+      animation: none;
+      opacity: 0.8;
+    }
+  }
+</style>

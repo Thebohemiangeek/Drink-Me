@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProductDetail from '../../components/ProductDetail.astro';
+import { getTeas, type ProductEntry } from '../../lib/products';
+
+export const getStaticPaths = (async () => {
+  const teas = await getTeas();
+  return teas.map((tea) => {
+    // Same type first, then the rest of the menu.
+    const others = teas.filter((t) => t.id !== tea.id);
+    const related = [
+      ...others.filter((t) => t.data.type === tea.data.type),
+      ...others.filter((t) => t.data.type !== tea.data.type),
+    ].slice(0, 3);
+    return { params: { slug: tea.id }, props: { product: tea, related } };
+  });
+}) satisfies GetStaticPaths;
+
+const { product, related } = Astro.props as { product: ProductEntry; related: ProductEntry[] };
+---
+
+<ProductDetail product={product} related={related} back={{ href: '/#menu', label: 'Menu' }} />

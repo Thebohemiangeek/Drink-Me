@@ -1,0 +1,156 @@
+---
+import ProductCard from './ProductCard.astro';
+import { TEA_TYPES } from '../data/tea-types';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  teas: CollectionEntry<'teas'>[];
+}
+
+const { teas } = Astro.props;
+const filters = [
+  { id: 'all', label: 'All teas' },
+  ...Object.entries(TEA_TYPES).map(([id, label]) => ({ id, label })),
+];
+---
+
+<tea-menu>
+  <div class="filters" role="group" aria-label="Filter by tea type" hidden>
+    {
+      filters.map((f, i) => (
+        <button type="button" class="filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {f.label}
+        </button>
+      ))
+    }
+  </div>
+  <p class="status visually-hidden" role="status" aria-live="polite"></p>
+
+  <ul class="grid" role="list">
+    {
+      teas.map((tea) => (
+        <li data-type={tea.data.type}>
+          <ProductCard product={tea} />
+        </li>
+      ))
+    }
+  </ul>
+</tea-menu>
+
+<script>
+  import { TEA_TYPES, type TeaType } from '../data/tea-types';
+
+  /** Client-side tea type filter. Without JS every tea is simply listed. */
+  class TeaMenu extends HTMLElement {
+    connectedCallback() {
+      const group = this.querySelector<HTMLElement>('.filters');
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const items = [...this.querySelectorAll<HTMLElement>('li[data-type]')];
+      const status = this.querySelector<HTMLElement>('.status');
+      if (!group || !status) return;
+
+      const apply = (filter: string, announce: boolean) => {
+        let shown = 0;
+        for (const item of items) {
+          const match = filter === 'all' || item.dataset.type === filter;
+          item.hidden = !match;
+          if (match) shown++;
+        }
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+
+        const url = new URL(location.href);
+        if (filter === 'all') url.searchParams.delete('type');
+        else url.searchParams.set('type', filter);
+        history.replaceState(history.state, '', url);
+
+        if (announce) {
+          const label = filter === 'all' ? '' : `${TEA_TYPES[filter as TeaType].toLowerCase()} `;
+          status.textContent = `Showing ${shown} ${label}tea${shown === 1 ? '' : 's'}`;
+        }
+      };
+
+      group.hidden = false;
+      group.addEventListener('click', (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('[data-filter]');
+        if (button?.dataset.filter) apply(button.dataset.filter, true);
+      });
+
+      const initial = new URL(location.href).searchParams.get('type');
+      if (initial && initial in TEA_TYPES) apply(initial, false);
+    }
+  }
+
+  customElements.define('tea-menu', TeaMenu);
+</script>
+
+<style>
+  tea-menu {
+    display: block;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filter {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cream);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  .filter:hover {
+    border-color: var(--lavender);
+  }
+
+  .filter[aria-pressed='true'] {
+    border-color: var(--lavender);
+    background: var(--lavender);
+    color: var(--ink);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 70rem) {
+    .grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  .grid li[hidden] {
+    display: none;
+  }
+
+  li {
+    animation: appear 0.35s var(--ease);
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+</style>

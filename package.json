@@ -1,50 +1,33 @@
 {
   "name": "drinkme",
   "private": true,
-  "description": "DrinkMe \u2014 a demo tea shop built with Gatsby, Contentful and Snipcart.",
-  "version": "1.1.0",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "DrinkMe, a demo tea shop of magical potions. Astro, TypeScript and Snipcart.",
   "author": "John Diaz (Citron Red) <citron@citronred.com>",
-  "dependencies": {
-    "gatsby": "^2.19.7",
-    "gatsby-background-image": "^0.9.13",
-    "gatsby-image": "^2.2.39",
-    "gatsby-plugin-manifest": "^2.2.39",
-    "gatsby-plugin-offline": "^3.0.32",
-    "gatsby-plugin-react-helmet": "^3.1.21",
-    "gatsby-plugin-sharp": "^2.4.3",
-    "gatsby-plugin-snipcart": "^1.1.2",
-    "gatsby-plugin-snipcartv3": "^1.2.5",
-    "gatsby-source-contentful": "^2.1.84",
-    "gatsby-source-filesystem": "^2.1.46",
-    "gatsby-transformer-sharp": "^2.3.13",
-    "prop-types": "^15.7.2",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-helmet": "^5.2.1",
-    "react-icons": "^3.8.0"
-  },
-  "devDependencies": {
-    "prettier": "^1.19.1"
-  },
-  "keywords": [
-    "gatsby",
-    "contentful",
-    "snipcart",
-    "jamstack"
-  ],
   "license": "MIT",
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"No tests\""
-  },
+  "homepage": "https://drinkmetea.netlify.app/",
   "repository": {
     "type": "git",
     "url": "https://github.com/Thebohemiangeek/Drink-Me"
   },
-  "homepage": "https://drinkmetea.netlify.app/"
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "images": "node scripts/optimise-images.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
 }
