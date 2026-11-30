@@ -1,9 +1,9 @@
 {
-  "name": "gatsby-starter-default",
+  "name": "drinkme",
   "private": true,
-  "description": "A simple starter to get up and developing quickly with Gatsby",
-  "version": "0.1.0",
-  "author": "Kyle Mathews <mathews.kyle@gmail.com>",
+  "description": "DrinkMe \u2014 a demo tea shop built with Gatsby, Contentful and Snipcart.",
+  "version": "1.1.0",
+  "author": "John Diaz (Citron Red) <citron@citronred.com>",
   "dependencies": {
     "gatsby": "^2.19.7",
     "gatsby-background-image": "^0.9.13",
@@ -27,7 +27,10 @@
     "prettier": "^1.19.1"
   },
   "keywords": [
-    "gatsby"
+    "gatsby",
+    "contentful",
+    "snipcart",
+    "jamstack"
   ],
   "license": "MIT",
   "scripts": {
@@ -37,13 +40,11 @@
     "start": "npm run develop",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+    "test": "echo \"No tests\""
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gatsbyjs/gatsby-starter-default"
+    "url": "https://github.com/Thebohemiangeek/Drink-Me"
   },
-  "bugs": {
-    "url": "https://github.com/gatsbyjs/gatsby/issues"
-  }
+  "homepage": "https://drinkmetea.netlify.app/"
 }

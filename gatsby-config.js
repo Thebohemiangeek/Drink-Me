@@ -6,7 +6,8 @@ module.exports = {
   siteMetadata: {
     title: `DrinkMe`,
     description: `All the magical Tea to recharge ur magic.`,
-    author: `@gatsbyjs`,
+    author: `Citron Red`,
+    siteUrl: `https://drinkmetea.netlify.app`,
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
@@ -29,8 +30,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `DrinkMe`,
+        short_name: `DrinkMe`,
         start_url: `/`,
         background_color: `#663399`,
         theme_color: `#663399`,
