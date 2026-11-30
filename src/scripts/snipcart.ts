@@ -17,6 +17,7 @@ interface SnipcartApi {
 declare global {
   interface Window {
     Snipcart?: SnipcartApi;
+    SnipcartSettings?: Record<string, unknown>;
   }
 }
 
@@ -34,6 +35,13 @@ function load() {
 
   const config = document.getElementById('snipcart');
   const version = config?.dataset.loaderVersion ?? '3.7.1';
+  // Snipcart >= 3.4 expects its settings on window (the #snipcart element is kept as a fallback).
+  window.SnipcartSettings = {
+    publicApiKey: config?.dataset.apiKey,
+    modalStyle: config?.dataset.configModalStyle ?? 'side',
+    currency: config?.dataset.currency ?? 'usd',
+    version,
+  };
   const base = `https://cdn.snipcart.com/themes/v${version}/default`;
 
   const css = document.createElement('link');
