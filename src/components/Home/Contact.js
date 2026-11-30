@@ -16,18 +16,18 @@ const Contact = () => {
                 className="form-control"
                 name="name"
                 id="name"
-                placeholder="ur name"
+                placeholder="Your name"
               />
             </div>
             {/*email*/}
             <div className="form-group">
               <label htmlFor="email">email</label>
               <input
-                type="text"
+                type="email"
                 className="form-control"
                 name="email"
                 id="email"
-                placeholder="email@email"
+                placeholder="you@example.com"
               />
             </div>
             {/*description*/}
@@ -38,7 +38,7 @@ const Contact = () => {
                 id="description"
                 className="form-control"
                 rows="5"
-                placeholder="your description here..."
+                placeholder="How can we help?"
               />
             </div>
             {/* submit*/}

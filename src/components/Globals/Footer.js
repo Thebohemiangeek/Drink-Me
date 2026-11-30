@@ -9,6 +9,11 @@ const Footer = () => {
             <h3>
               all rights reserved &copy;{new Date().getFullYear().toString()}
             </h3>
+            <p className="mb-0 small" style={{ textTransform: "none" }}>
+              Demo shop, a portfolio project by{" "}
+              <a href="https://www.citronred.com/">Citron Red</a>. No real orders
+              are taken.
+            </p>
           </div>
         </div>
       </div>
